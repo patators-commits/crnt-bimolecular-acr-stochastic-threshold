@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CRNT.bimolecular_acr_multistationarity_sharp_threshold",
+    "SF.stochastic_acr_extinction_and_basal_floor_recovery"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

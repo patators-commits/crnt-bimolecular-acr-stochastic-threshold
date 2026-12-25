@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp Bimolecular Thresholds for Biochemical Homeostasis (ACR) with Isolated Multistationarity and Discrete-Molecule Stochastic Recovery"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    applying minimal structural and molecular action-sufficiency thresholds (Voskresenskii,
+    doi:10.5281/zenodo.25601139) to mass-action Chemical Reaction Network Theory (CRNT):
+    (1) Proves that no bimolecular mass-action network (total molecularity <= 2 per complex) with
+    stoichiometric rank <= 1 or with 2 species can simultaneously satisfy Absolute Concentration
+    Robustness (HasACR) and isolated positive multistationarity (IsFiniteMulti), whereas an
+    explicit 3-species, 5-complex, 3-reaction bimolecular network achieves HasACR at x_0 = 1
+    together with isolated positive bistable steady states (1, 2, 1/2) and (1, 1/2, 2) in the
+    same stoichiometric compatibility class; and
+    (2) Formalizes the deterministic-vs-stochastic dichotomy of the Shinar-Feinberg 2-species ACR
+    network (A + B -> 2B, B -> A): proves deterministic ACR at l/k and unique positive steady state
+    per total conservation class T > l/k, proves complete discrete-molecule stochastic extinction
+    at basal rate e = 0 on M molecules (with explicit strict Lyapunov drift tau), and proves unique
+    strictly positive stationary recovery under any positive basal floor e > 0 (A -> B) with an
+    explicit O(1/M) non-asymptotic concentration bound around the homeostatic setpoint l/k.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["q-bio.MN", "math.DS", "math.PR"]
+  msc2020: ["92C42", "34C60", "60J27"]
+
+sources:
+  - title: "Action Sufficiency, Resource Economy, and Distributed Intelligence"
+    authors:
+      - "Aleksei Voskresenskii"
+    id: "https://doi.org/10.5281/zenodo.25601139"
+    type: "paper"
+    location: "Zenodo Monograph doi:10.5281/zenodo.25601139 (Concept DOI 10.5281/zenodo.25601138)"
+    relationship: "extends"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: >-
+      Instantiates minimal structural and resource-floor action sufficiency in biochemical reaction
+      networks, characterizing the sharp bimolecular (3, 5, 3) threshold for simultaneous homeostasis
+      and cellular switch memory and finite-molecule stochastic recovery under basal floor e > 0.
+  - title: "Structural Sources of Robustness in Biochemical Reaction Networks"
+    authors:
+      - "Guy Shinar"
+      - "Martin Feinberg"
+    id: "https://doi.org/10.1126/science.1183332"
+    type: "paper"
+    location: "Science, Vol. 327, No. 5971, pp. 1389-1391, 2010"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Introduces Absolute Concentration Robustness (ACR) and the canonical 2-species ACR motif."
+  - title: "Absolute Concentration Robustness and Multistationarity in Reaction Networks"
+    authors:
+      - "Nidhi Kaihnsa"
+      - "Tung Nguyen"
+      - "Anne Shiu"
+    id: "https://doi.org/10.1137/23M1566039"
+    type: "paper"
+    location: "SIAM Journal on Applied Dynamical Systems, Vol. 23, No. 2, 2024"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Studies coexistence of ACR and multistationarity in mass-action reaction networks."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of CRNT.bimolecular_acr_multistationarity_sharp_threshold
+    and SF.stochastic_acr_extinction_and_basal_floor_recovery using zero sorry, zero native_decide,
+    and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "gemini-4-carbon"
+        - "claude-opus-5.5"
+      framework: "Cross-Architecture Adversarial Falsification & Exact Rational Verification + Lean 4.37.1"
+      tool_setup: >-
+        Exact rational stoichiometric/Farkas certificate verification and finite-molecule detailed-balance
+        moment bounds paired with complete Lean 4.37.1 + Mathlib v4.37.1 formalization verified across
+        Lean, con-ron, and NanoDa via lake comparator.
+      cost:
+        wall_time: "2 hours"
+        spend_usd: "subscription-based"
+        hardware: "Linux verification node + 64 GB burst build worker"
+      prompting_notes: >-
+        Used coordinate-dilution affinity of bimolecular flux vectors to rule out isolated ACR
+        multistationarity at rank <= 1 and S = 2, and proved exact finite-molecule O(1/M) concentration
+        via detailed-balance edge moment inequalities.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704).
+
+fidelity:
+  divergences: >-
+    The discrete-molecule stochastic process on M molecules is formalized via its exact uniformized
+    reversible Markov transition operator P k l e on Fin (M + 1), which has identical stationary
+    distributions and Lyapunov drift to the continuous-time birth-death generator.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed by Aleksei Voskresenskii: audited all CRNT mass-action definitions, bimolecularity
+    constraints, stochastic transition operators, zero-sorry status, and lake comparator equivalence.
+
+alignment:
+  namespace: "CRNT"
+  statements:
+    - source: "Sharp bimolecular rank >= 2 and S >= 3 impossibility vs (3, 5, 3) coexistence of ACR and isolated multistationarity"
+      lean: "CRNT.bimolecular_acr_multistationarity_sharp_threshold"
+      module: "Solution"
+      status: "proved"
+      note: "Proves impossibility for rank <= 1 and for 2-species bimolecular CRNs, and constructs an explicit (3, 5, 3) bimolecular witness."
+    - source: "Shinar-Feinberg deterministic ACR vs discrete-molecule extinction at e = 0 and O(1/M) basal-floor recovery for e > 0"
+      lean: "SF.stochastic_acr_extinction_and_basal_floor_recovery"
+      module: "Solution"
+      status: "proved"
+      note: "Proves deterministic ACR, unique boundary absorption and strict Lyapunov drift at e = 0, and unique positive stationary law with O(1/M) mean concentration for e > 0."
+
+acknowledgements: >-
+  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.
