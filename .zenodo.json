@@ -1,0 +1,33 @@
+{
+  "title": "Sharp Bimolecular Thresholds for Biochemical Homeostasis (ACR) with Isolated Multistationarity and Discrete-Molecule Stochastic Recovery",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) applying minimal structural and molecular action-sufficiency thresholds (Voskresenskii, doi:10.5281/zenodo.25601139) to mass-action Chemical Reaction Network Theory (CRNT): (1) Proves that no bimolecular mass-action network (total molecularity <= 2 per complex) with stoichiometric rank <= 1 or with 2 species can simultaneously satisfy Absolute Concentration Robustness (HasACR) and isolated positive multistationarity (IsFiniteMulti), whereas an explicit 3-species, 5-complex, 3-reaction bimolecular network achieves HasACR at x_0 = 1 together with isolated positive bistable steady states (1, 2, 1/2) and (1, 1/2, 2) in the same stoichiometric compatibility class; and (2) Formalizes the deterministic-vs-stochastic dichotomy of the Shinar-Feinberg 2-species ACR network (A + B -> 2B, B -> A): proves deterministic ACR at l/k and unique positive steady state per total conservation class T > l/k, proves complete discrete-molecule stochastic extinction at basal rate e = 0 on M molecules (with explicit strict Lyapunov drift tau), and proves unique strictly positive stationary recovery under any positive basal floor e > 0 (A -> B) with an explicit O(1/M) non-asymptotic concentration bound around the homeostatic setpoint l/k.</p><p>Verified with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, accompanying <em>Action Sufficiency, Resource Economy, and Distributed Intelligence</em> (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Chemical Reaction Network Theory",
+    "Absolute Concentration Robustness",
+    "bistability",
+    "stochastic extinction",
+    "Action Sufficiency Theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/crnt-bimolecular-acr-stochastic-threshold",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
