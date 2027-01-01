@@ -2,23 +2,30 @@
 version: "v0.4"
 
 project:
-  name: "Sharp Bimolecular Thresholds for Biochemical Homeostasis (ACR) with Isolated Multistationarity and Discrete-Molecule Stochastic Recovery"
+  name: "Bimolecular Exclusions and (3, 5, 3) Witness for Coexisting ACR and Isolated Multistationarity, with Discrete-Molecule Stochastic Recovery"
   description: >-
-    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
-    applying minimal structural and molecular action-sufficiency thresholds (Voskresenskii,
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry in Solution and proof
+    modules, zero native_decide) applying structural and basal-reaction thresholds (Voskresenskii,
     doi:10.5281/zenodo.25601139) to mass-action Chemical Reaction Network Theory (CRNT):
-    (1) Proves that no bimolecular mass-action network (total molecularity <= 2 per complex) with
-    stoichiometric rank <= 1 or with 2 species can simultaneously satisfy Absolute Concentration
-    Robustness (HasACR) and isolated positive multistationarity (IsFiniteMulti), whereas an
-    explicit 3-species, 5-complex, 3-reaction bimolecular network achieves HasACR at x_0 = 1
-    together with isolated positive bistable steady states (1, 2, 1/2) and (1, 1/2, 2) in the
-    same stoichiometric compatibility class; and
+    (1) Excludes simultaneous Absolute Concentration Robustness (HasACR) and isolated positive
+    multistationarity (IsFiniteMulti, i.e., multiple positive equilibria in a stoichiometric
+    compatibility class containing only finitely many positive equilibria) for every bimolecular
+    mass-action network (total molecularity <= 2 per complex) of stoichiometric rank <= 1 and for
+    every 2-species bimolecular network, and establishes coexistence via an explicit witness
+    network of size 3 species, 5 complexes, and 3 reactions exhibiting HasACR together with
+    isolated positive multistationarity (in the internal proof witness beyond the existentially
+    quantified Challenge statement, the ACR setpoint is x_0 = 1 and the compatibility class
+    x_1 + x_2 = 5/2 contains the two positive equilibria (1, 2, 1/2) and (1, 1/2, 2)); and
     (2) Formalizes the deterministic-vs-stochastic dichotomy of the Shinar-Feinberg 2-species ACR
-    network (A + B -> 2B, B -> A): proves deterministic ACR at l/k and unique positive steady state
-    per total conservation class T > l/k, proves complete discrete-molecule stochastic extinction
-    at basal rate e = 0 on M molecules (with explicit strict Lyapunov drift tau), and proves unique
-    strictly positive stationary recovery under any positive basal floor e > 0 (A -> B) with an
-    explicit O(1/M) non-asymptotic concentration bound around the homeostatic setpoint l/k.
+    network (A + B -> 2B, B -> A): proves deterministic ACR at l/k and a unique positive steady
+    state in each conservation class T > l/k, characterizes unique boundary absorption (p 0 = 1)
+    with an explicit closed-form uniformized one-step Lyapunov supermartingale drift certificate
+    tau k l M at basal rate e = 0 on M molecules (complementing the continuous-time extinction
+    theorem of Anderson, Enciso, and Johnston, 2014), and proves unique strictly positive
+    reversible stationary recovery law k l e M under any positive basal reaction rate e > 0
+    (A -> B) together with an explicit non-asymptotic O(1/M) bound on the absolute difference
+    |mean (law k l e M) - l/k| between the stationary expected A count and l/k for fixed positive
+    rates k, l, e > 0.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -40,9 +47,11 @@ sources:
     license: "CC-BY-4.0"
     author_endorsement: "participated"
     note: >-
-      Instantiates minimal structural and resource-floor action sufficiency in biochemical reaction
-      networks, characterizing the sharp bimolecular (3, 5, 3) threshold for simultaneous homeostasis
-      and cellular switch memory and finite-molecule stochastic recovery under basal floor e > 0.
+      Instantiates structural and basal-reaction sufficiency in biochemical reaction networks,
+      establishing the rank <= 1 and 2-species exclusions alongside a witness of size 3 species,
+      5 complexes, and 3 reactions for coexisting ACR and isolated positive multistationarity, plus
+      finite-molecule stationary recovery with an explicit O(1/M) stationary-mean error bound under
+      basal reaction rate e > 0.
   - title: "Structural Sources of Robustness in Biochemical Reaction Networks"
     authors:
       - "Guy Shinar"
@@ -53,6 +62,23 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "Introduces Absolute Concentration Robustness (ACR) and the canonical 2-species ACR motif."
+  - title: "Stochastic analysis of biochemical reaction networks with absolute concentration robustness"
+    authors:
+      - "David F. Anderson"
+      - "German A. Enciso"
+      - "Matthew D. Johnston"
+    id: "https://doi.org/10.1098/rsif.2013.0943"
+    type: "paper"
+    location: "Journal of the Royal Society Interface, Vol. 11, No. 93, 20130943, 2014"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes continuous-time stochastic extinction for the two-reaction Shinar-Feinberg ACR
+      motif without basal inflow; our selected second theorem complements that extinction phenomenon
+      by providing an explicit closed-form uniformized Lyapunov drift certificate tau k l M and
+      unique boundary stationarity at e = 0, together with unique positive reversible stationary
+      recovery and an explicit O(1/M) bound on the stationary mean error |E[A] - l/k| when a
+      positive basal reaction A -> B (rate e > 0) is present.
   - title: "Absolute Concentration Robustness and Multistationarity in Reaction Networks"
     authors:
       - "Nidhi Kaihnsa"
@@ -69,9 +95,12 @@ related_formalizations: []
 
 status:
   scope: >-
-    Complete sorry-free formalization of CRNT.bimolecular_acr_multistationarity_sharp_threshold
-    and SF.stochastic_acr_extinction_and_basal_floor_recovery using zero sorry, zero native_decide,
-    and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+    Complete sorry-free proofs in Solution and CrntBimolecularAcr.* of
+    CRNT.bimolecular_acr_multistationarity_sharp_threshold and
+    SF.stochastic_acr_extinction_and_basal_floor_recovery (declared with deliberate sorry
+    placeholders in Challenge.lean), verified via lake comparator using zero sorry in Solution
+    and proof modules, zero native_decide, and only standard Lean axioms
+    [propext, Classical.choice, Quot.sound].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -97,38 +126,44 @@ automation:
         hardware: "Linux verification node + 64 GB burst build worker"
       prompting_notes: >-
         Used coordinate-dilution affinity of bimolecular flux vectors to rule out isolated ACR
-        multistationarity at rank <= 1 and S = 2, and proved exact finite-molecule O(1/M) concentration
-        via detailed-balance edge moment inequalities.
+        multistationarity at rank <= 1 and S = 2, and proved an explicit O(1/M) bound on the
+        absolute difference between the stationary expected A count and l/k via detailed-balance
+        edge moment identities.
   spend_usd: "subscription-based"
   notes: >-
     Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704).
 
 fidelity:
   divergences: >-
-    The discrete-molecule stochastic process on M molecules is formalized via its exact uniformized
-    reversible Markov transition operator P k l e on Fin (M + 1), which has identical stationary
-    distributions and Lyapunov drift to the continuous-time birth-death generator.
+    The discrete-molecule stochastic birth-death process on M molecules is formalized via its
+    uniformized reversible Markov transition operator P k l e on Fin (M + 1) with positive
+    uniformization scale k l e M = (k * M + e + l) * M + 1 > 0. Uniformization preserves
+    stationary probability laws and the sign of the drift, while the one-step Lyapunov drift
+    P k l e f - f equals the continuous-time birth-death generator drift divided by the positive
+    uniformization scale (so the one-step drift bound P k l 0 (tau k l M) i + 1 <= tau k l M i
+    corresponds to continuous-time generator drift at most -scale k l 0 M).
 
 review:
   status: "self-assessed"
   reviewers: []
   notes: >-
     Self-assessed by Aleksei Voskresenskii: audited all CRNT mass-action definitions, bimolecularity
-    constraints, stochastic transition operators, zero-sorry status, and lake comparator equivalence.
+    constraints, stochastic transition operators, zero-sorry status across Solution and all proof
+    modules (Challenge.lean contains deliberate sorry placeholders), and lake comparator equivalence.
 
 alignment:
   namespace: "CRNT"
   statements:
-    - source: "Sharp bimolecular rank >= 2 and S >= 3 impossibility vs (3, 5, 3) coexistence of ACR and isolated multistationarity"
+    - source: "Bimolecular exclusions for stoichiometric rank <= 1 and for 2 species, and existence of a (3, 5, 3) witness exhibiting ACR with isolated positive multistationarity"
       lean: "CRNT.bimolecular_acr_multistationarity_sharp_threshold"
       module: "Solution"
       status: "proved"
-      note: "Proves impossibility for rank <= 1 and for 2-species bimolecular CRNs, and constructs an explicit (3, 5, 3) bimolecular witness."
-    - source: "Shinar-Feinberg deterministic ACR vs discrete-molecule extinction at e = 0 and O(1/M) basal-floor recovery for e > 0"
+      note: "Excludes coexistence of HasACR and IsFiniteMulti for rank <= 1 and for 2-species bimolecular CRNs, and proves existence of a witness of size 3 species, 5 complexes, and 3 reactions."
+    - source: "Shinar-Feinberg deterministic ACR vs boundary absorption and uniformized Lyapunov drift at e = 0, and stationary recovery with explicit O(1/M) stationary-mean error bound for e > 0"
       lean: "SF.stochastic_acr_extinction_and_basal_floor_recovery"
       module: "Solution"
       status: "proved"
-      note: "Proves deterministic ACR, unique boundary absorption and strict Lyapunov drift at e = 0, and unique positive stationary law with O(1/M) mean concentration for e > 0."
+      note: "Proves deterministic ACR with unique positive steady state per class T > l/k, unique boundary stationarity and one-step Lyapunov drift at e = 0, and unique positive stationary law with an explicit O(1/M) bound on |mean (law k l e M) - l/k| for fixed positive rates k, l, e > 0."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

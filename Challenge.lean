@@ -6,22 +6,27 @@ public import Mathlib.Data.Fin.VecNotation
 @[expose] public section
 
 /-!
-# Sharp Bimolecular Thresholds for Biochemical Homeostasis (ACR) with Isolated Multistationarity and Discrete-Molecule Stochastic Recovery
+# Bimolecular Exclusions and `(3, 5, 3)` Witness for Coexisting ACR and Isolated Multistationarity, with Discrete-Molecule Stochastic Recovery
 
 Standalone formal verification surface establishing:
-1. **`CRNT.bimolecular_acr_multistationarity_sharp_threshold`**: proves that no mass-action
-   bimolecular chemical reaction network (`∑ i, y c i ≤ 2`) with stoichiometric rank `≤ 1` or with
-   `2` species can simultaneously exhibit Absolute Concentration Robustness (`HasACR`) and isolated
-   positive multistationarity (`IsFiniteMulti`), whereas an explicit `(3 species, 5 complexes, 3 reactions)`
-   bimolecular network achieves `HasACR` at `x₀ = 1` together with isolated positive bistable steady
-   states `(1, 2, 1/2)` and `(1, 1/2, 2)` in the same stoichiometric compatibility class.
+1. **`CRNT.bimolecular_acr_multistationarity_sharp_threshold`**: rules out simultaneous Absolute
+   Concentration Robustness (`HasACR`) and isolated positive multistationarity (`IsFiniteMulti`)
+   for mass-action bimolecular chemical reaction networks (`∑ i, y c i ≤ 2`) of stoichiometric rank
+   `≤ 1` and for `2`-species bimolecular networks, and establishes existence via a witness network
+   of size `3` species, `5` complexes, and `3` reactions exhibiting `HasACR` together with isolated
+   positive multistationarity (in the internal proof witness beyond the existentially quantified
+   theorem statement, `x₀ = 1` is the ACR value and `(1, 2, 1/2)` and `(1, 1/2, 2)` are the
+   isolated positive equilibria in the class `x₁ + x₂ = 5/2`).
 2. **`SF.stochastic_acr_extinction_and_basal_floor_recovery`**: formalizes the Shinar--Feinberg
-   `2`-species ACR motif (`A + B → 2B`, `B → A`), proving deterministic ACR at `x₀ = l / k` and
-   unique steady state per conservation class `T > l / k`, complete discrete-molecule stochastic
-   extinction on `M` molecules at basal rate `e = 0` (`Stationary k l 0 p ↔ p 0 = 1 ∧ ∀ i > 0, p i = 0`)
-   with strict Lyapunov supermartingale drift `P k l 0 (tau k l M) i + 1 ≤ tau k l M i`, and exact
-   unique strictly positive stationary recovery `law k l e M` under any positive basal action floor
-   `e > 0` (`A → B`) with explicit `O(1 / M)` homeostatic mean concentration around `l / k`.
+   `2`-species ACR motif (`A + B → 2B`, `B → A`), proving deterministic ACR at `x₀ = l / k` and a
+   unique positive steady state in each conservation class with `T > l / k`, unique boundary
+   stationarity on `M` molecules at basal rate `e = 0` (`Stationary k l 0 p ↔ p 0 = 1 ∧ ∀ i > 0, p i = 0`)
+   with explicit one-step uniformized Lyapunov supermartingale drift `P k l 0 (tau k l M) i + 1 ≤ tau k l M i`
+   (where `P k l e f - f` equals the continuous-time generator drift divided by the positive
+   uniformization scale `scale k l e M`), and unique strictly positive reversible stationary
+   recovery `law k l e M` under any positive basal reaction rate `e > 0` (`A → B`) with an explicit
+   `O(1 / M)` bound on the absolute difference `|mean (law k l e M) - l / k|` between the stationary
+   expected `A` count and `l / k` for fixed positive rates `k, l, e > 0`.
 -/
 
 noncomputable section
@@ -142,8 +147,9 @@ end
 
 namespace CRNT
 
-/-- Sharp dimensional and stoichiometric threshold for simultaneous mass-action bimolecular
-homeostasis (`HasACR`) and isolated positive multistationarity (`IsFiniteMulti`). -/
+/-- Exclusions for stoichiometric rank at most one and for two-species bimolecular networks, paired
+with existence of a `3`-species, `5`-complex, `3`-reaction bimolecular witness exhibiting `HasACR`
+and isolated positive multistationarity (`IsFiniteMulti`). -/
 theorem bimolecular_acr_multistationarity_sharp_threshold :
     (∀ {s c r} (N : CRN s c r) (i : Fin s),
       Module.finrank ℝ (W N) ≤ 1 → ¬ (HasACR N i ∧ IsFiniteMulti N)) ∧
@@ -156,8 +162,10 @@ end CRNT
 
 namespace SF
 
-/-- Deterministic-vs-stochastic dichotomy and basal action-floor recovery on `M` molecules for the
-Shinar--Feinberg bimolecular ACR network (`sfY`, `sfSrc`, `sfTgt`, rates `![k, l]`). -/
+/-- Deterministic-vs-stochastic dichotomy (unique positive steady state in each class with
+`T > l / k` vs boundary stationarity and uniformized Lyapunov drift at `e = 0`) and stationary
+recovery with an explicit `O(1 / M)` stationary-mean error bound for `e > 0` on `M` molecules for
+the Shinar--Feinberg bimolecular ACR network (`sfY`, `sfSrc`, `sfTgt`, rates `![k, l]`). -/
 theorem stochastic_acr_extinction_and_basal_floor_recovery
     (k l e : ℝ) (hk : 0 < k) (hl : 0 < l) (he : 0 < e)
     (M : ℕ) (hM : 0 < M) :
